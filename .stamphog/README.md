@@ -4,15 +4,16 @@ Configuration for stamphog, the AI reviewer that can approve pull requests in th
 
 Stamphog is a hosted PostHog product. This repository does not run it.
 A GitHub App sends the pull request webhooks of this repository to PostHog, the review runs in a sandbox there, and stamphog posts the verdict back to the PR.
-The engine and the per-repository settings (enabled, review mode, trigger label) are in [`products/stamphog/`](https://github.com/PostHog/posthog/tree/master/products/stamphog) in the PostHog monorepo.
+The engine and the per-repository settings (enabled, review mode) are in [`products/stamphog/`](https://github.com/PostHog/posthog/tree/master/products/stamphog) in the PostHog monorepo.
 
 ## Request a review
 
-Add the `stamphog` label to a PR that is not a draft.
+Request a review of a PR that is not a draft through the PostHog MCP tool `code-review-approvals-runs-create` with `repository` and `pr_number`.
+If you have no route to the MCP, comment exactly `@posthog stamp` on the PR, with nothing else in the comment.
+The request asks for one review of the current head, so ask again after a push.
+A refusal leaves nothing to reset, so you can ask again after you address the feedback.
 An approval is a real GitHub review by `stamphog[bot]`.
 Every other verdict is a comment review.
-A refusal or an escalation removes the label, so you can add it again after you address the feedback.
-A `WAIT` or `ERROR` verdict keeps the label, and the next push tries again.
 
 ## Configuration
 
